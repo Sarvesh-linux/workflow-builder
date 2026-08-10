@@ -1,0 +1,34 @@
+workflow-builder/                  ← repo root (this is what you git init)
+├── .nhost/                        ← nhost's local runtime data (auto-created, gitignore this)
+├── nhost/                         ← nhost project config, created by `nhost init`
+│   ├── nhost.toml                 ← project config (services, ports, etc.)
+│   ├── seeds/                     ← optional seed SQL for demo data (2 orgs, users, roles)
+│   └── emails/                    ← auth email templates (can ignore for this assignment)
+│
+├── hasura/                        ← Hasura metadata + migrations (also under nhost's control)
+│   ├── metadata/                  ← tables, relationships, permissions (this is Layer 1, versioned as YAML)
+│   ├── migrations/                ← schema migration history
+│   └── actions.graphql            ← triggerWorkflowRun, approveStep action definitions
+│
+├── functions/                     ← nhost Serverless Functions — your Action handlers live here
+│   ├── triggerWorkflowRun.ts
+│   ├── approveStep.ts
+│   └── scheduled/                 ← if you do the scheduled trigger
+│       └── runScheduledWorkflows.ts
+│
+├── frontend/                      ← your Next.js app (from create-next-app)
+│   ├── app/                       ← App Router pages
+│   │   ├── workflows/             ← workflow builder screen
+│   │   ├── runs/[id]/             ← live run view with subscription
+│   │   └── layout.tsx
+│   ├── components/
+│   ├── lib/
+│   │   ├── nhost.ts                ← nhost client init
+│   │   └── graphql/                ← queries, mutations, subscriptions
+│   └── package.json
+│
+├── docs/
+│   └── writeup.md                 ← your ~1 page schema/permissions/approval-gate write-up
+│
+├── .gitignore
+└── README.md                      ← setup + run instructions (your deliverable)

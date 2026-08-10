@@ -1,0 +1,44 @@
+table:
+  schema: public
+  name: organizations
+array_relationships:
+  - name: workflows
+    using:
+      foreign_key_constraint_on:
+        column: org_id
+        table:
+          schema: public
+          name: workflows
+  - name: members
+    using:
+      foreign_key_constraint_on:
+        column: org_id
+        table:
+          schema: public
+          name: org_members
+select_permissions:
+  - role: user
+    permission:
+      filter:
+        members:
+          user_id:
+            _eq: X-Hasura-User-Id
+      columns:
+        - id
+        - name
+        - quota_limit
+        - quota_used
+        - created_at
+        - updated_at
+update_permissions:
+  - role: user
+    permission:
+      filter:
+        members:
+          _and:
+            - user_id:
+                _eq: X-Hasura-User-Id
+            - role:
+                _eq: owner
+      columns:
+        - name

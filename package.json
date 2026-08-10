@@ -1,0 +1,10 @@
+{
+  "name": "workflow-builder",
+  "private": true,
+  "scripts": {
+    "backend:up": "NHOST_POSTGRES_PORT=5433 nhost up",
+    "backend:up:seed": "NHOST_POSTGRES_PORT=5433 nhost up --apply-seeds",
+    "backend:down": "nhost down",
+    "backend:reset-port": "nhost down && rm -f .nhost/docker-compose.yaml && NHOST_POSTGRES_PORT=5433 nhost up"
+  }
+}
