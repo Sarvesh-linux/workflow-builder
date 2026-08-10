@@ -1,2 +1,8 @@
 .nhost
 .secrets
+node_modules
+frontend/node_modules
+functions/node_modules
+frontend/.next
+.DS_Store
+npm-debug.log*
